@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第４章 火災・防災対応 学習ガイド</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap');
+
+  :root {
+    --fire: #e74c3c;
+    --fire-dark: #c0392b;
+    --amber: #f39c12;
+    --navy: #1a2942;
+    --navy-light: #243450;
+    --smoke: #2c3e50;
+    --ash: #7f8c8d;
+    --snow: #ecf0f1;
+    --white: #ffffff;
+    --green: #27ae60;
+    --green-light: #2ecc71;
+    --blue: #2980b9;
+    --blue-light: #3498db;
+    --purple: #8e44ad;
+    --section-bg: #f8f9fa;
+    --border: #dde1e7;
+    --shadow: 0 2px 12px rgba(0,0,0,0.10);
+    --shadow-lg: 0 6px 32px rgba(0,0,0,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: #f0f2f5;
+    color: #222;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #0f1f35 100%);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+  }
+  .header-bar {
+    background: var(--fire);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 5px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .header-icon { font-size: 36px; }
+  .header-title { font-family: 'Noto Serif JP', serif; }
+  .header-title h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.05em; }
+  .header-title p { font-size: 12px; opacity: 0.7; letter-spacing: 1px; margin-top: 2px; }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    background: var(--navy-light);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .nav-tabs-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    gap: 2px;
+  }
+  .nav-tab {
+    display: inline-block;
+    padding: 12px 18px;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-tab:hover, .nav-tab.active {
+    color: white;
+    border-bottom-color: var(--fire);
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── CARDS & BLOCKS ── */
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--fire);
+  }
+  .card.blue  { border-left-color: var(--blue); }
+  .card.green { border-left-color: var(--green); }
+  .card.amber { border-left-color: var(--amber); }
+  .card.purple{ border-left-color: var(--purple); }
+  .card.navy  { border-left-color: var(--navy); }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .icon { font-size: 22px; }
+
+  /* ── HERO BANNERS ── */
+  .hero-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--fire-dark) 100%);
+    color: white;
+    border-radius: 14px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .hero-banner h2 { font-size: 24px; font-weight: 900; margin-bottom: 8px; font-family: 'Noto Serif JP', serif; }
+  .hero-banner p  { font-size: 14px; opacity: 0.85; }
+
+  /* ── STEP FLOW ── */
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--section-bg);
+    border-radius: 10px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+  }
+  .step-num {
+    min-width: 36px;
+    height: 36px;
+    background: var(--fire);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .step-num.blue   { background: var(--blue); }
+  .step-num.green  { background: var(--green); }
+  .step-num.amber  { background: var(--amber); }
+  .step-num.purple { background: var(--purple); }
+  .step-content h4 { font-weight: 700; margin-bottom: 4px; font-size: 15px; }
+  .step-content p  { font-size: 13px; color: #555; }
+
+  /* ── GRID CARDS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media(max-width:700px){
+    .grid-2,.grid-3,.grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .mini-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .mini-card .icon { font-size: 32px; margin-bottom: 10px; }
+  .mini-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .mini-card p  { font-size: 12px; color: #666; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 14px 0;
+    font-size: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .alert.danger  { background: #fff5f5; border: 1.5px solid #f5c6cb; color: #721c24; }
+  .alert.warning { background: #fffbf0; border: 1.5px solid #ffeeba; color: #856404; }
+  .alert.success { background: #f0fff4; border: 1.5px solid #b2dfdb; color: #155724; }
+  .alert.info    { background: #f0f4ff; border: 1.5px solid #bee5eb; color: #0c5460; }
+  .alert-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .alert strong { font-weight: 700; }
+
+  /* ── TABLES ── */
+  .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--navy); color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: #f8f9fa; }
+
+  /* ── GUARD POINT ── */
+  .guard-point {
+    background: linear-gradient(135deg, #1a2942 0%, #243450 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    font-size: 13.5px;
+  }
+  .guard-point strong { color: var(--amber); }
+  .guard-title { font-size: 11px; letter-spacing: 2px; font-weight: 700; color: var(--amber); margin-bottom: 8px; }
+
+  /* ── PASS BOX ── */
+  .pass-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+  .pass-item { text-align: center; padding: 14px 8px; background: #fff5f5; border-radius: 8px; border: 2px solid var(--fire); }
+  .pass-item .letter { font-size: 28px; font-weight: 900; color: var(--fire); font-family: 'Noto Serif JP', serif; }
+  .pass-item .word  { font-size: 11px; font-weight: 700; color: #444; margin: 4px 0 2px; }
+  .pass-item .desc  { font-size: 11px; color: #666; }
+  @media(max-width:600px){ .pass-grid { grid-template-columns: repeat(2,1fr); } }
+
+  /* ── SEISMIC TABLE ── */
+  .seismic-row td:first-child { font-weight: 700; text-align: center; }
+  .seismic-row.s4 td:first-child  { background: #e8f4f8; }
+  .seismic-row.s5a td:first-child { background: #fff3cd; }
+  .seismic-row.s5b td:first-child { background: #ffe0b2; }
+  .seismic-row.s6a td:first-child { background: #ffccbc; }
+  .seismic-row.s6b td:first-child { background: #ef9a9a; }
+  .seismic-row.s7  td:first-child { background: #e57373; color: white; }
+
+  /* ── FIRE STATION LIST ── */
+  .station-list { display: flex; flex-direction: column; gap: 10px; }
+  .station-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border-radius: 10px;
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--fire);
+  }
+  .station-item.branch { border-left-color: var(--amber); }
+  .station-icon { font-size: 24px; flex-shrink: 0; }
+  .station-info { flex: 1; }
+  .station-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .station-info p  { font-size: 12px; color: #666; }
+  .station-tel {
+    background: var(--fire);
+    color: white;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .station-item.branch .station-tel { background: var(--amber); }
+
+  /* ── HOSPITAL LIST ── */
+  .hospital-item {
+    border-left: 4px solid var(--blue);
+    background: white;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hospital-icon { font-size: 22px; flex-shrink: 0; }
+  .hospital-info { flex: 1; }
+  .hospital-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .hospital-info p  { font-size: 12px; color: #666; }
+  .hospital-tel {
+    background: var(--blue);
+    color: white;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* ── QUIZ ── */
+  .quiz-wrap { display: flex; flex-direction: column; gap: 24px; }
+  .quiz-item { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: var(--shadow); }
+  .quiz-q { font-weight: 700; font-size: 15px; margin-bottom: 14px; line-height: 1.6; }
+  .quiz-q::before { content: 'Q. '; color: var(--fire); }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid var(--border);
+    font-size: 14px;
+    transition: all 0.2s;
+    background: var(--section-bg);
+  }
+  .quiz-opt:hover { border-color: var(--blue-light); background: #eef4fb; }
+  .quiz-opt.correct { background: #e8f8f0; border-color: var(--green); color: var(--green); font-weight: 600; }
+  .quiz-opt.wrong   { background: #fff5f5; border-color: var(--fire); color: var(--fire-dark); }
+  .quiz-answer {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: #f0fff4;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #155724;
+    border: 1px solid #b2dfdb;
+  }
+  .quiz-answer.show { display: block; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    background: var(--fire);
+    color: white;
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .badge.blue { background: var(--blue); }
+  .badge.green { background: var(--green); }
+
+  /* ── NOTICE ROW ── */
+  .notice-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .notice-row:last-child { border-bottom: none; }
+  .notice-bullet { font-size: 20px; flex-shrink: 0; }
+
+  /* ── COLLAPSER ── */
+  details { background: white; border-radius: 10px; margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
+  summary { padding: 16px 20px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+  summary::after { content: '▼'; font-size: 11px; color: var(--ash); }
+  details[open] summary::after { content: '▲'; }
+  .details-body { padding: 0 20px 20px; font-size: 13.5px; }
+
+  /* ── PHONE NUMBERS SPECIAL ── */
+  .phone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+  .phone-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--fire);
+  }
+  .phone-card.police { border-top-color: #2980b9; }
+  .phone-card.consult { border-top-color: var(--ash); }
+  .phone-num { font-size: 30px; font-weight: 900; color: var(--fire); font-family: 'Noto Serif JP', serif; }
+  .phone-card.police .phone-num { color: var(--blue); }
+  .phone-card.consult .phone-num { color: var(--ash); font-size: 22px; }
+  .phone-label { font-size: 13px; font-weight: 700; margin: 6px 0 4px; }
+  .phone-desc { font-size: 11px; color: #666; }
+  @media(max-width:600px){ .phone-grid { grid-template-columns: 1fr; } }
+
+  /* ── SCROLL BACK ── */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--fire);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(231,76,60,0.4);
+    display: none;
+    z-index: 200;
+  }
+
+  h2.sec-title {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Noto Serif JP', serif;
+  }
+  h3.sub-title { font-size: 16px; font-weight: 700; margin: 20px 0 12px; color: var(--navy); }
+
+  ul.check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  ul.check-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; }
+  ul.check-list li::before { content: '✅'; flex-shrink: 0; }
+  ul.ng-list li::before { content: '❌'; }
+
+  .tag { display: inline-block; background: #f0f0f0; color: #555; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-right: 4px; }
+
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-bar">令和対応版 ▸ 警備員教育テキスト</div>
+  <div class="header-inner">
+    <div class="header-icon">🔥</div>
+    <div class="header-title">
+      <h1>第４章　火災・防災対応 学習ガイド</h1>
+      <p>火気管理 / 消火活動 / 避難誘導 / 防火設備 / 地震対応 / 杉並区管内消防・医療機関</p>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <div class="nav-tabs-inner">
+      <a class="nav-tab active" onclick="showSection('s1',this)">🔥 消火活動</a>
+      <a class="nav-tab" onclick="showSection('s2',this)">🧯 消火設備</a>
+      <a class="nav-tab" onclick="showSection('s3',this)">🚶 避難誘導</a>
+      <a class="nav-tab" onclick="showSection('s4',this)">📋 防火管理</a>
+      <a class="nav-tab" onclick="showSection('s5',this)">🌍 地震・防災</a>
+      <a class="nav-tab" onclick="showSection('s6',this)">🏠 住宅防火</a>
+      <a class="nav-tab" onclick="showSection('s7',this)">📞 通報要領</a>
+      <a class="nav-tab" onclick="showSection('s8',this)">🚒 杉並区機関</a>
+      <a class="nav-tab" onclick="showSection('s9',this)">💊 救急・AED</a>
+      <a class="nav-tab" onclick="showSection('s10',this)">✅ 確認テスト</a>
+    </div>
+  </nav>
+</header>
+
+<div class="container">
+
+<!-- ==================== S1: 消火活動 ==================== -->
+<section id="s1" class="section active">
+  <h2 class="sec-title">🔥 消火活動上の留意事項</h2>
+
+  <div class="hero-banner">
+    <h2>二次被害防止を常に意識して行動する</h2>
+    <p>警備員が初期消火に関わる際の基本姿勢。消火は手段であり、人命保護が最終目的です。</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="mini-card">
+      <div class="icon">📢</div>
+      <h4>① 早期通報</h4>
+      <p>火災発見時は直ちに<strong>119番通報</strong>と施設への<strong>内部通報</strong>を行う。通報と消火を並行して行う。</p>
+    </div>
+    <div class="mini-card">
+      <div class="icon">🧯</div>
+      <h4>② 初期消火の限界</h4>
+      <p>炎が天井に達したら<strong>初期消火を断念</strong>し、避難誘導に切り替える。<span style="color:var(--fire);font-weight:700">燃え始めから3分以内が初期消火の限度</span>。</p>
+    </div>
+    <div class="mini-card">
+      <div class="icon">👥</div>
+      <h4>③ 人命優先</h4>
+      <p>財産保護より<strong>人命救助を最優先</strong>。残留者の確認・誘導を怠らない。一人で消そうとせず、大声で応援を呼ぶ。</p>
+    </div>
+    <div class="mini-card">
+      <div class="icon">💨</div>
+      <h4>④ 煙への注意</h4>
+      <p>低い姿勢を保ち、濡れタオルで口・鼻を覆う。一酸化炭素中毒に注意。煙は<strong>水平方向0.5〜1m/秒、垂直方向3〜5m/秒</strong>で移動。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🚪</span>⑤ 退避経路の確保（最重要）</div>
+    <p style="margin-bottom:12px">消火活動を行う場合は、<strong>常に退避経路を確保しておかなければならない</strong>。特に<strong>煙の動き</strong>には注意し、前方の火点に集中するあまり、背後に煙が回り込んでいることに気づくのが遅れないようにすること。</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><h4>入室前に出口を確認する</h4><p>消火活動を開始する前に、必ず出口・非常口の位置と経路を確認する。</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><h4>煙の流れを把握する</h4><p>煙は熱気流で上昇・拡散する。風向き・建物の構造から逃げ道が塞がれないか常に確認。</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><h4>背後を定期的に振り返る</h4><p>前方の火点に意識が集中しがち。数十秒に一度は背後を確認し、煙の囲い込みを防ぐ。</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><h4>危険を感じたら即座に退避</h4><p>煙が出口側に回り込んだ場合は、<strong>消火を中断して直ちに退避</strong>する。無理な消火継続は禁物。無人を確認したらドアを閉めて避難（延焼防止）。</p></div></div>
+    </div>
+    <div class="guard-point">
+      <div class="guard-title">🛡️ GUARD POINT</div>
+      退避経路の確保は「逃げる準備」ではなく、<strong>「安全に消火活動を続けるための前提」</strong>です。煙による視界不良・酸素不足は急激に進行するため、いつでも退避できる位置と経路を確保した状態で消火器を操作してください。<strong>防火シャッターが閉まっていても、横の防火戸を手で開けて避難できます。</strong>
+    </div>
+  </div>
+
+  <div class="card amber">
+    <div class="card-title"><span class="icon">👤</span>⑥ 消防隊への協力</div>
+    <p>消防隊到着後は速やかに指揮を引き渡し、建物情報・要救助者情報を提供する。消防車の<strong>進入経路確保・消火栓付近の障害物排除・危険物情報の伝達</strong>も警備員の重要な役割。</p>
+  </div>
+
+  <h3 class="sub-title">煙の危険性データ</h3>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>項目</th><th>内容</th><th>影響</th></tr>
+      <tr><td><strong>一酸化炭素 (CO)</strong></td><td>不完全燃焼で発生。無色・無臭</td><td>0.4%以上で数分以内に意識不明</td></tr>
+      <tr><td><strong>熱煙</strong></td><td>高温の粒子・ガスを含む</td><td>気道熱傷・火傷の危険</td></tr>
+      <tr><td><strong>視界遮断</strong></td><td>数m先が見えなくなる場合も</td><td>出口・障害物の判断困難</td></tr>
+      <tr><td><strong>水平移動速度</strong></td><td>0.5〜1m/秒</td><td>廊下全体にすぐ拡散</td></tr>
+      <tr><td><strong>垂直移動速度</strong></td><td>3〜5m/秒</td><td>階段・吹き抜けは特に危険</td></tr>
+    </table>
+  </div>
+
+  <h3 class="sub-title">消火器の種類と適応火災</h3>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>種類</th><th>適応火災</th><th>特徴・注意点</th></tr>
+      <tr><td><strong>ABC粉末</strong></td><td>A（普通）B（油）C（電気）</td><td>最も汎用性が高い。視界が悪くなる。放射時間約18〜20秒。再燃注意（薬剤使い切りでOK）</td></tr>
+      <tr><td><strong>強化液</strong></td><td>A（普通）C（電気）</td><td>浸透力が高く再燃防止に有効</td></tr>
+      <tr><td><strong>泡（フォーム）</strong></td><td>A（普通）B（油）</td><td>油火災に有効。電気には使用不可</td></tr>
+      <tr><td><strong>二酸化炭素（CO₂）</strong></td><td>B（油）C（電気）</td><td>精密機器周辺に有効。密閉空間・人体への窒息注意。消火後の汚損なし</td></tr>
+      <tr><td><strong>ハロゲン化物</strong></td><td>B（油）C（電気）</td><td>精密機器・通信機器に有効</td></tr>
+    </table>
+  </div>
+
+  <h3 class="sub-title">消火器の使い方（PASS法）</h3>
+  <div class="pass-grid">
+    <div class="pass-item"><div class="letter">P</div><div class="word">Pin</div><div class="desc">安全ピンを抜く</div></div>
+    <div class="pass-item"><div class="letter">A</div><div class="word">Aim</div><div class="desc">ノズルを火元（根元）へ</div></div>
+    <div class="pass-item"><div class="letter">S</div><div class="word">Squeeze</div><div class="desc">レバーを力強く握る</div></div>
+    <div class="pass-item"><div class="letter">S</div><div class="word">Sweep</div><div class="desc">左右に掃くように噴射</div></div>
+  </div>
+  <div class="alert warning"><div class="alert-icon">⚠️</div><div>消火器を使用する際は<strong>必ず退避経路を背にして（火を正面に）</strong>消火する。風上から行うのが原則。炎が天井に達したら即座に消火を諦め避難する。油火災・禁水性物質の近くには水をかけてはいけない。</div></div>
+</section>
+
+<!-- ==================== S2: 消火設備 ==================== -->
+<section id="s2" class="section">
+  <h2 class="sec-title">🧯 消火設備</h2>
+
+  <details open>
+    <summary>🚿 屋内消火栓設備</summary>
+    <div class="details-body">
+      <p style="margin-bottom:12px">建物内に設置された消火設備。<strong>1号消火栓</strong>（2人操作・放射量が多い）と<strong>2号消火栓</strong>（1人操作可・ノズル先端で開閉調節可能）がある。</p>
+      <div class="steps">
+        <div class="step"><div class="step-num blue">1</div><div class="step-content"><h4>扉を開け、ノズルを取り出す</h4><p>ホースをできる限り延ばし、火元方向に向ける。</p></div></div>
+        <div class="step"><div class="step-num blue">2</div><div class="step-content"><h4>バルブを開ける（左回し）</h4><p>バルブ操作でポンプが連動起動する。ポンプ起動ボタンがある場合は先に押す。</p></div></div>
+        <div class="step"><div class="step-num blue">3</div><div class="step-content"><h4>ノズルをひねって放水開始</h4><p>ノズル先端で棒状・噴霧など調節可能。水圧に注意。一人でも操作可能だが、補助者がいれば連携する。</p></div></div>
+      </div>
+      <div class="alert info"><div class="alert-icon">ℹ️</div><div>使用後は消防署への報告が必要。電気錠ドアを抜けてホースを導く場合、補助者の役割が重要。</div></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>💧 スプリンクラー設備</summary>
+    <div class="details-body">
+      <p>天井温度が<strong>68〜72℃</strong>（標準型）に達すると自動作動。</p>
+      <ul class="check-list" style="margin-top:12px">
+        <li>作動箇所・時刻・状況を記録し消防隊に報告</li>
+        <li>排水対策・電源遮断・避難誘導を並行して行う</li>
+        <li>スプリンクラー作動は大量の水が出るため、貴重品・電子機器に注意</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>🔔 自動火災報知設備（防災盤）</summary>
+    <div class="details-body">
+      <p style="margin-bottom:12px">感知器（熱・煙・炎）が異常を検知すると受信機にアラームが入る。</p>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>感知器の種類</th><th>感知方法</th><th>適した場所</th></tr>
+          <tr><td>差動式スポット型</td><td>温度上昇速度</td><td>居室・事務所</td></tr>
+          <tr><td>定温式スポット型</td><td>一定温度到達</td><td>厨房・ボイラー室</td></tr>
+          <tr><td>光電式煙感知器</td><td>煙による光散乱</td><td>廊下・階段・EV前</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:10px;font-size:13px">⚡ 警報が鳴ったら：①発報地区へ急行して火災か誤報か確認　②火災確認→「火災時の対応」に従う　③誤報→「音響停止スイッチ」で一時停止後、「復旧スイッチ」で正常に戻す</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>🚪 防火戸・防火シャッター</summary>
+    <div class="details-body">
+      <ul class="check-list">
+        <li>防火シャッター<strong>降下中に無理な通り抜けをしない</strong>（挟まれる危険）</li>
+        <li>防火シャッター閉鎖後は、<strong>横の防火戸を手で開けて避難</strong>（あわてずに）</li>
+        <li>廊下や出入口に避難の妨げになる物を置かない</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>🏠 住宅用火災警報器（住宅防火読本より）</summary>
+    <div class="details-body">
+      <p style="margin-bottom:12px">住宅用火災警報器を設置している場合、火災発生時の死者数が<strong>設置なしの約0.48倍（約5割減）</strong>というデータがある（消防庁）。</p>
+      <div class="grid-2">
+        <div><h4 style="font-weight:700;margin-bottom:8px">種類</h4>
+          <ul class="check-list">
+            <li><strong>煙式</strong>：熱式より早く火災を感知。標準的な場所に最適。</li>
+            <li><strong>熱式</strong>：台所・車庫など煙の発生しやすい場所に推奨。</li>
+            <li><strong>連動型</strong>：1つが感知すると全ての警報器が鳴動。</li>
+            <li><strong>複合式</strong>：火災+ガス漏れ+CO を検知。台所向き。</li>
+          </ul>
+        </div>
+        <div><h4 style="font-weight:700;margin-bottom:8px">メンテナンス</h4>
+          <ul class="check-list">
+            <li>月1回程度、作動試験（ひも引き・ボタン押し）を実施</li>
+            <li>年1回、家庭用中性洗剤を浸した布で拭き取り（ほこり除去）</li>
+            <li>設置後<strong>10年を目安に本体交換</strong>（電池切れ＋本体劣化に注意）</li>
+            <li>廃棄時は地域のルールに従い、電池を外してから廃棄</li>
+          </ul>
+        </div>
+      </div>
+      <div class="alert warning"><div class="alert-icon">⚠️</div><div>全国の住宅用火災警報器設置率は令和3年6月時点で<strong>83.1%</strong>。設置後10年経過のものは電池切れや機能低下に注意。</div></div>
+    </div>
+  </details>
+</section>
+
+<!-- ==================== S3: 避難誘導 ==================== -->
+<section id="s3" class="section">
+  <h2 class="sec-title">🚶 避難誘導</h2>
+
+  <div class="alert danger"><div class="alert-icon">🔑</div><div><strong>最重要原則：</strong>避難誘導において警備員が最優先すべきことは<strong>「人命の安全確保」</strong>であり、財産の保護は二次的な事項である。</div></div>
+
+  <div class="grid-2">
+    <div class="mini-card"><div class="icon">🗣️</div><h4>冷静な誘導</h4><p>「落ち着いて！非常口はこちらです」と具体的に。パニックにならず、明確な指示で誘導。</p></div>
+    <div class="mini-card"><div class="icon">🚪</div><h4>複数ルートの把握</h4><p>メインの非常口が使えない場合を想定し、複数の避難ルートをあらかじめ把握しておく。</p></div>
+    <div class="mini-card"><div class="icon">♿</div><h4>要支援者への配慮</h4><p>高齢者・障がい者・子供・外国人旅行者など、支援を要する人を優先的に誘導。救助は2人1組で。</p></div>
+    <div class="mini-card"><div class="icon">🏃</div><h4>残留者確認</h4><p>トイレ・倉庫・会議室など、見落とされがちな場所を確認。「誰かいますか？ケガはないですか？」</p></div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title"><span class="icon">📋</span>避難誘導の手順</div>
+    <div class="steps">
+      <div class="step"><div class="step-num green">1</div><div class="step-content"><h4>火災確認・通報</h4><p>火災感知器作動または目視で確認。直ちに<strong>119番通報</strong>と<strong>施設への通報</strong>を行う。通報と消火は並行して行う。</p></div></div>
+      <div class="step"><div class="step-num green">2</div><div class="step-content"><h4>非常放送・館内アナウンス</h4><p>非常放送設備を起動。「火災が発生しました。〇〇の方向へ避難してください」と冷静に案内。</p></div></div>
+      <div class="step"><div class="step-num green">3</div><div class="step-content"><h4>避難誘導開始</h4><p>非常口・避難階段へ誘導。<strong>エレベーターの使用禁止</strong>を徹底する。非常階段か屋内階段を使用。</p></div></div>
+      <div class="step"><div class="step-num green">4</div><div class="step-content"><h4>残留者確認</h4><p>各フロアを確認し、残留者を誘導。無人を確認したらドアは閉めて避難（延焼防止）。確認完了後は消防隊に報告。</p></div></div>
+      <div class="step"><div class="step-num green">5</div><div class="step-content"><h4>一時避難場所に集合・安否確認</h4><p>避難完了者の集計。要救助者・重傷者の有無を把握し消防隊へ報告。</p></div></div>
+      <div class="step"><div class="step-num green">6</div><div class="step-content"><h4>消防隊への引き渡し</h4><p>消防隊到着後、残留者情報・火災発生場所・建物構造・危険物の有無を速やかに伝える。</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🚫</span>避難時の禁止事項</div>
+    <div class="grid-2">
+      <ul class="check-list ng-list">
+        <li>エレベーター使用禁止</li>
+        <li>引き返し禁止（一度逃げたら絶対に戻らない）</li>
+        <li>荷物持出し禁止（命優先）</li>
+      </ul>
+      <ul class="check-list ng-list">
+        <li>ドアの開放禁止（煙拡散のため）</li>
+        <li>防火シャッター降下中の通り抜け禁止</li>
+        <li>カードリーダー等への過信禁止（停電時は作動しない可能性）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title"><span class="icon">💨</span>煙の中での避難方法（住宅防火読本より）</div>
+    <ul class="check-list">
+      <li>煙は<strong>高いところからたまり</strong>、量が増えると床近くまで下がってくる</li>
+      <li>タオルやハンカチ等で<strong>鼻と口を覆い、姿勢を低くして逃げる</strong></li>
+      <li>煙を吸い込まないように注意しながら移動</li>
+      <li>高齢者や身体に障がいがある方がいる場合は、避難を最優先</li>
+      <li>逃げ遅れた人がいる可能性がある場合は、消防隊に伝える</li>
+    </ul>
+  </div>
+
+  <div class="guard-point" style="border-radius:12px;">
+    <div class="guard-title">🛡️ GUARD POINT — 消防法上の根拠</div>
+    消防法第25条（消火義務）に基づき、警備員は「消防対象物の関係者」として消防隊到着まで消火・避難誘導を行う義務があります。また同条2項により「現場付近にいる者」への協力要請にも従わなければなりません。
+  </div>
+</section>
+
+<!-- ==================== S4: 防火管理 ==================== -->
+<section id="s4" class="section">
+  <h2 class="sec-title">📋 防火管理制度</h2>
+
+  <div class="card navy">
+    <div class="card-title" style="color:white"><span class="icon">📋</span>防火管理者の設置義務（消防法§8）</div>
+    <p style="color:#ccc;margin-bottom:12px">多数の人を収容する建物の管理権原者は、<strong style="color:var(--amber)">消防長または消防署長に届け出</strong>た上で防火管理者を定めなければならない。</p>
+    <div class="grid-2">
+      <div style="color:#ddd">
+        <h4 style="color:var(--amber);margin-bottom:8px">防火管理者の業務（6項目）</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <li>① 消防計画の作成</li>
+          <li>② 消火・通報・避難訓練の実施</li>
+          <li>③ 消防用設備の点検・整備</li>
+          <li>④ 火気の使用・取り扱いに関する監督</li>
+          <li>⑤ 避難・防火上必要な構造・設備の維持管理</li>
+          <li>⑥ 収容人員の管理、その他防火管理上必要な業務</li>
+        </ul>
+      </div>
+      <div style="color:#ddd">
+        <h4 style="color:var(--amber);margin-bottom:8px">日頃の備え（岡山大防災マニュアルより）</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <li>✔ 転倒防止・落下防止の措置</li>
+          <li>✔ 消火器・消火栓・報知機の場所と使用方法を確認</li>
+          <li>✔ 避難経路・避難場所の確認</li>
+          <li>✔ 廊下・出入口に障害物を置かない</li>
+          <li>✔ 非常持出品の内容・置き場所を確認</li>
+          <li>✔ 未使用のガス元栓・電源ブレーカーを遮断する習慣</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>場面</th><th>警備員の立場</th><th>具体的行動</th></tr>
+      <tr><td>施設内で火災発生</td><td><strong>「関係者」</strong></td><td>消防隊到着まで消火・延焼防止・人命救助</td></tr>
+      <tr><td>施設付近で火災発生</td><td><strong>「居合わせた者」</strong></td><td>消火活動への協力義務あり（消防法§25②）</td></tr>
+      <tr><td>消防吏員からの情報提供要請</td><td><strong>「情報提供義務者」</strong></td><td>構造・危険物・逃げ遅れた者の有無を報告</td></tr>
+      <tr><td>警察官職務執行法§4に基づく指示</td><td><strong>「避難等の措置対象者」</strong></td><td>従わない場合は軽犯罪法§1-8（拘留・科料）</td></tr>
+    </table>
+  </div>
+
+  <h3 class="sub-title">消火活動を妨害した場合の罰則</h3>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>行為</th><th>根拠法</th><th>罰則</th></tr>
+      <tr><td>消火活動の妨害</td><td>消防法§40</td><td><strong>2年以下の懲役 または 100万円以下の罰金</strong></td></tr>
+      <tr><td>警察官の避難措置指示拒否</td><td>軽犯罪法§1-8</td><td>拘留 または 科料</td></tr>
+    </table>
+  </div>
+
+  <h3 class="sub-title">警備員が協力中に負傷した場合の補償（消防法§36の3）</h3>
+  <div class="grid-3">
+    <div class="mini-card"><div class="icon">🏥</div><h4>療養給付</h4></div>
+    <div class="mini-card"><div class="icon">💊</div><h4>傷病給付</h4></div>
+    <div class="mini-card"><div class="icon">🩹</div><h4>傷害給付</h4></div>
+    <div class="mini-card"><div class="icon">👨‍👩‍👧</div><h4>遺族給付</h4></div>
+    <div class="mini-card"><div class="icon">⚱️</div><h4>葬祭給付</h4></div>
+    <div class="mini-card"><div class="icon">💼</div><h4>休業給付</h4></div>
+  </div>
+</section>
+
+<!-- ==================== S5: 地震・防災 ==================== -->
+<section id="s5" class="section">
+  <h2 class="sec-title">🌍 地震・防災対応（岡山大学防災マニュアル準拠）</h2>
+
+  <div class="alert warning"><div class="alert-icon">⚠️</div><div>大規模地震では同時多発的に被害が発生するため、<strong>建物単位で自衛の防災活動</strong>を行う必要があります。構成員一人ひとりが防災意識を高め、相互に連携・協力することが極めて重要です。</div></div>
+
+  <h3 class="sub-title">各震度階級別の予想される現象・被害</h3>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>震度</th><th>人間への影響</th><th>建物・屋内状況</th><th>ライフライン</th></tr>
+      <tr class="seismic-row s4"><td>４</td><td>恐怖感を感じる</td><td>置物が倒れることがある</td><td>影響なし</td></tr>
+      <tr class="seismic-row s5a"><td>５弱</td><td>一部の人は行動に支障</td><td>棚の食器・書籍が落下。重い家具が移動</td><td>まれに断水</td></tr>
+      <tr class="seismic-row s5b"><td>５強</td><td>多くの人が行動に支障</td><td>棚の物品が多く落下。ドアが開かなくなる</td><td>一部地域でガス・水道停止の可能性</td></tr>
+      <tr class="seismic-row s6a"><td>６弱</td><td>立っていることが困難</td><td>固定していない家具の多くが移動・転倒</td><td>一部停電・ガス水道停止</td></tr>
+      <tr class="seismic-row s6b"><td>６強</td><td>立っていることができない</td><td>固定していない重い家具のほとんどが転倒</td><td>広域停電・ガス水道停止</td></tr>
+      <tr class="seismic-row s7"><td>７</td><td>自分の意思で動けない</td><td>耐震性が高い建物でも傾いたり大破</td><td>広い地域で全ライフライン停止</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚡</span>地震発生時の対応フロー</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><h4>まず自身の安全を確保（強い揺れの最中）</h4><p>落下物から特に頭部を守る。机の下に隠れる・防災頭巾・クッションを被る。強固な壁や柱に身を寄せる。<strong>強い揺れの最中は、無理な行動はしない！</strong>（1〜2分）</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><h4>揺れが収まったら室内・身の周りの安全措置・安否確認</h4><p>使用中の火を消し、ガス元栓を閉じる。通路・出口の確保。機器・装置の停止、危険物等の安全措置。安否確認・負傷者救出・救護。</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><h4>フロアごとの安全・安否確認</h4><p>他の部屋の被害・安否確認。「誰かいますか？ケガはないですか？」。火災発生・負傷者・施設異常を発見した場合は直ちに対応。</p></div></div>
+      <div class="step"><div class="step-num green">4</div><div class="step-content"><h4>一時避難場所へ集合・安否確認・報告</h4><p>要救助者・重傷者・重大な危険の有無を確認。避難完了者の集計。余震に警戒しながら待機。</p></div></div>
+    </div>
+  </div>
+
+  <div class="card amber">
+    <div class="card-title"><span class="icon">📱</span>安否確認・連絡方法（通信輻輳時）</div>
+    <p style="margin-bottom:12px">災害時には大量の電話が殺到し、被災地域内の電話が繋がりにくくなります（輻輳状態）。緊急の場合以外は電話を控え、通話はできるだけ手短に。</p>
+    <div class="grid-2">
+      <div class="step"><div class="step-num amber">📞</div><div class="step-content"><h4>公衆電話</h4><p>一般家庭用電話は輻輳回避のため通話規制がかかるが、<strong>公衆電話は規制されない</strong>。</p></div></div>
+      <div class="step"><div class="step-num amber">🎙️</div><div class="step-content"><h4>災害用伝言ダイヤル「171」</h4><p>録音：171→1→被災地の電話番号→30秒以内で録音。再生：171→2→被災地の電話番号。</p></div></div>
+      <div class="step"><div class="step-num amber">📲</div><div class="step-content"><h4>携帯電話「災害用伝言板」</h4><p>各キャリア（ドコモ・au・ソフトバンク等）がサービスを提供。事前に利用方法を確認しておく。</p></div></div>
+      <div class="step"><div class="step-num amber">🌐</div><div class="step-content"><h4>SNS・インターネット</h4><p>音声通話より繋がりやすい場合がある。テキストメッセージを活用。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== S6: 住宅防火 ==================== -->
+<section id="s6" class="section">
+  <h2 class="sec-title">🏠 住宅防火（住宅防火読本より）</h2>
+
+  <div class="hero-banner" style="background:linear-gradient(135deg,#2c3e50 0%,#e74c3c 100%)">
+    <h2>住宅火災の実態</h2>
+    <p>全国で年間約10,058件（放火を除く）。1日約28件、約52分に1件の割合で火の手が上がっています。</p>
+  </div>
+
+  <h3 class="sub-title">発火源別の火災件数・死者数</h3>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="icon">📊</span>火災件数（第1位〜）</div>
+      <div class="notice-row"><div class="notice-bullet">🥇</div><div><strong>こんろ</strong>（18.1%）— 調理中の離れ火が主な原因</div></div>
+      <div class="notice-row"><div class="notice-bullet">🥈</div><div><strong>電気器具類</strong>（16.2%）— トラッキング・たこ足配線</div></div>
+      <div class="notice-row"><div class="notice-bullet">🥉</div><div><strong>たばこ</strong>（14.1%）— 寝たばこ・不完全な消し方</div></div>
+      <div class="notice-row"><div class="notice-bullet">4</div><div><strong>ストーブ</strong>（8.4%）— 周囲の可燃物への着火</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">💀</span>死者数（第1位〜）</div>
+      <div class="notice-row"><div class="notice-bullet">🥇</div><div><strong>たばこ</strong>（139人）— 寝たばこが特に危険</div></div>
+      <div class="notice-row"><div class="notice-bullet">🥈</div><div><strong>ストーブ</strong>（94人）— 電気・石油ともに各半数</div></div>
+      <div class="notice-row"><div class="notice-bullet">🥉</div><div><strong>電気器具類</strong>（88人）— 見えない場所での発火</div></div>
+      <div class="notice-row"><div class="notice-bullet">4</div><div><strong>こんろ</strong>（42人）</div></div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">住宅防火 10のポイント（4つの習慣・6つの対策）</h3>
+  <div class="card">
+    <div class="card-title"><span class="icon">📌</span>4つの習慣</div>
+    <ul class="check-list">
+      <li>寝たばこは<strong>絶対にしない、させない</strong></li>
+      <li>ストーブの周りに<strong>燃えやすいものを置かない</strong></li>
+      <li>こんろを使うときは<strong>火のそばを離れない</strong>（地震時は慌てずに火を消す）</li>
+      <li>コンセントはほこりを清掃し、<strong>不必要な電源プラグは抜く</strong></li>
+    </ul>
+  </div>
+  <div class="card green">
+    <div class="card-title"><span class="icon">🛡️</span>6つの対策</div>
+    <ul class="check-list">
+      <li>火災の発生を防ぐために、<strong>安全装置付きの機器</strong>（センサー付きこんろ等）を使用する</li>
+      <li>火災の早期発見のために、<strong>住宅用火災警報器を定期点検し10年を目安に交換</strong></li>
+      <li>火災の拡大を防ぐために、<strong>防炎品</strong>（寝具・衣類・カーテン）を使用する</li>
+      <li>火災を小さいうちに消すために、<strong>消火器等を設置し使い方を確認</strong>しておく</li>
+      <li>お年寄りや身体の不自由な人は、<strong>避難経路と避難方法を常に確保</strong>し備えておく</li>
+      <li><strong>防火防災訓練への参加</strong>・戸別訪問など地域ぐるみの防火対策を行う</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <div class="card-title"><span class="icon">🔥</span>消火するかどうかの判断基準</div>
+    <div class="grid-2">
+      <div>
+        <div class="alert success"><div class="alert-icon">✅</div><div><strong>消火する</strong><br>・火元が確認できる（視界がきく）<br>・炎が天井や自分の背丈より小さい</div></div>
+      </div>
+      <div>
+        <div class="alert danger"><div class="alert-icon">🚫</div><div><strong>消火しない（すぐに逃げる）</strong><br>・煙の充満等で火元が確認できない<br>・炎が天井に届いていたり背丈より大きい</div></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#666;margin-top:8px">消火器の消火剤がなくなった・消火できなかった場合も速やかに逃げる判断を。</p>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title"><span class="icon">🏘️</span>火を消せたあとの確認事項</div>
+    <ul class="check-list">
+      <li>完全に火が消えたか確認する（<strong>再燃</strong>に注意）</li>
+      <li>ガスを使用していたら<strong>元栓を閉める</strong></li>
+      <li>電気製品から出火した場合は感電に気をつけてコンセントを抜く・ブレーカーを落とす</li>
+      <li><strong>119番通報</strong>する（消えても必ず通報）</li>
+      <li>やけどした場合は速やかに<strong>水で冷やす</strong>（着衣着火の場合は衣服を無理に脱がさない）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🤝</span>地域・ご近所との連携</div>
+    <p>災害時に支援が必要な方の住まいや周囲の環境などを把握して、いざというときに助け合うことが大切。日頃からご近所と連携した協力体制をつくっておきましょう。防炎品には<strong>防炎マーク</strong>が付いているものを使用する。</p>
+  </div>
+</section>
+
+<!-- ==================== S7: 通報要領 ==================== -->
+<section id="s7" class="section">
+  <h2 class="sec-title">📞 通報要領</h2>
+
+  <div class="phone-grid">
+    <div class="phone-card">
+      <div class="phone-num">119</div>
+      <div class="phone-label">消防・救急</div>
+      <div class="phone-desc">火災・救急・救助の緊急通報。無料。公衆電話からも硬貨不要。</div>
+    </div>
+    <div class="phone-card police">
+      <div class="phone-num" style="color:var(--blue)">110</div>
+      <div class="phone-label">警察（緊急）</div>
+      <div class="phone-desc">事件・事故の緊急通報。無料。年間約211万件受理（約15秒に1件）。</div>
+    </div>
+    <div class="phone-card consult">
+      <div class="phone-num">#9110</div>
+      <div class="phone-label">警察（相談）</div>
+      <div class="phone-desc">緊急性のない相談・問い合わせ。110番の約16%が問い合わせ等。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔥</span>119番 — 消防通報要領（あわてず・はっきり・正確に）</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><h4>「火事ですか、救急ですか」</h4><p><strong>「火事です」</strong>とまず最初にはっきり伝える。</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><h4>場所（住所・目標物）</h4><p>住所・建物名・交差点名を正確に伝える。住所がわからない場合は近くの目立つ建物・電柱の住所表示・信号機の管理番号を伝える。<span style="color:var(--fire);font-weight:600">大学の電話からは「0+119」、公衆電話・携帯は「119」</span>。</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><h4>何が燃えているか・状況</h4><p>「建物の〇階から出火」「ガスが漏れている」「危険物あり」など具体的に。負傷者・逃げ遅れた者の有無も伝える。実験室等では爆発性・引火性物質の情報も。</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><h4>通報者の氏名・電話番号</h4><p>確認のため折り返し連絡が来る場合があるので携帯電話の電源を切らずに持っておく。携帯電話から通報する場合、管轄以外の消防署につながることがあるので市町村名を明確に伝える。</p></div></div>
+    </div>
+
+    <h4 style="margin:16px 0 10px;font-weight:700">🎙️ 通報の会話例</h4>
+    <div style="background:#f8f9fa;border-radius:8px;padding:16px;font-size:13px">
+      <div style="display:flex;gap:10px;margin-bottom:8px"><span style="color:var(--fire);font-weight:700;min-width:60px">消防署：</span><span>「119番、消防署です。火事ですか、救急ですか。」</span></div>
+      <div style="display:flex;gap:10px;margin-bottom:8px"><span style="color:var(--navy);font-weight:700;min-width:60px">通報者：</span><span>「<strong>火事です。</strong>」</span></div>
+      <div style="display:flex;gap:10px;margin-bottom:8px"><span style="color:var(--fire);font-weight:700;min-width:60px">消防署：</span><span>「住所とお名前を教えてください。近くに目標はありますか。」</span></div>
+      <div style="display:flex;gap:10px;margin-bottom:8px"><span style="color:var(--navy);font-weight:700;min-width:60px">通報者：</span><span>「<strong>杉並区〇〇町1丁目2番3号、○○ビルの3階です。私は警備員の山田です。</strong>」</span></div>
+      <div style="display:flex;gap:10px;margin-bottom:8px"><span style="color:var(--fire);font-weight:700;min-width:60px">消防署：</span><span>「今お使いの電話番号と、何が燃えていますか。」</span></div>
+      <div style="display:flex;gap:10px"><span style="color:var(--navy);font-weight:700;min-width:60px">通報者：</span><span>「<strong>090-XXXX-XXXXです。3階の事務室から出火しています。逃げ遅れた人が1名いる模様です。</strong>」</span></div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>番号</th><th>用途</th><th>対象機関</th><th>無料</th><th>備考</th></tr>
+      <tr><td><strong>119</strong></td><td>火災・救急・救助</td><td>消防署</td><td>◎</td><td>公衆電話・携帯電話から可</td></tr>
+      <tr><td><strong>110</strong></td><td>事件・事故（緊急）</td><td>警察（通信指令センター）</td><td>◎</td><td>映像通報システム対応</td></tr>
+      <tr><td><strong>#9110</strong></td><td>相談・問い合わせ</td><td>警察（相談窓口）</td><td>△</td><td>緊急性なし</td></tr>
+      <tr><td><strong>Net119</strong></td><td>聴覚・言語障がい者の消防通報</td><td>消防署</td><td>—</td><td>事前登録必要・Webサイトで通報</td></tr>
+      <tr><td><strong>171</strong></td><td>災害用伝言ダイヤル</td><td>NTT</td><td>—</td><td>肉声ボイスメール。大規模災害時に提供</td></tr>
+    </table>
+  </div>
+
+  <div class="guard-point" style="border-radius:12px">
+    <div class="guard-title">🛡️ GUARD POINT — 警備員が通報時に意識すること</div>
+    ・<strong>施設の住所・建物名を事前に正確に把握</strong>しておく（緊急時に言えるよう）<br>
+    ・<strong>119番と施設への内部通報を並行</strong>して行う（どちらも遅らせない）<br>
+    ・危険物の有無・逃げ遅れた人の情報を整理して伝える<br>
+    ・通報後も<strong>携帯電話の電源を切らず</strong>、指令センターからの折り返しに備える<br>
+    ・施設利用者（外国人含む）が通報できない場合は<strong>警備員が代行</strong>する
+  </div>
+</section>
+
+<!-- ==================== S8: 杉並区機関 ==================== -->
+<section id="s8" class="section">
+  <h2 class="sec-title">🚒 杉並区管内の消防署・医療機関</h2>
+
+  <div class="alert info"><div class="alert-icon">ℹ️</div><div>緊急時は必ず<strong>119番</strong>に通報してください。以下は非緊急の問い合わせ用の連絡先です。施設の住所に応じて管轄消防署を事前に確認・把握しておくことが警備員の重要な職責です。</div></div>
+
+  <h3 class="sub-title">🔥 消防署本署</h3>
+  <div class="station-list">
+    <div class="station-item">
+      <div class="station-icon">🏢</div>
+      <div class="station-info">
+        <h4>杉並消防署（本署）</h4>
+        <p>〒166-0004 杉並区阿佐谷南3丁目4番3号 ／ JR阿佐ヶ谷駅徒歩10分・丸ノ内線南阿佐ヶ谷駅徒歩5分</p>
+      </div>
+      <a class="station-tel" href="tel:0333930119">03-3393-0119</a>
+    </div>
+    <div class="station-item">
+      <div class="station-icon">🏢</div>
+      <div class="station-info">
+        <h4>荻窪消防署（本署）</h4>
+        <p>〒167-0034 杉並区桃井3丁目4番1号 ／ JR荻窪駅・西荻窪駅北口バス「荻窪警察署前」下車</p>
+      </div>
+      <a class="station-tel" href="tel:0333950119">03-3395-0119</a>
+    </div>
+  </div>
+
+  <h3 class="sub-title">🔶 杉並消防署 管内出張所</h3>
+  <div class="station-list">
+    <div class="station-item branch">
+      <div class="station-icon">🚒</div>
+      <div class="station-info">
+        <h4>杉並消防署 高円寺出張所</h4>
+        <p>杉並区高円寺南5丁目33-8 ／ JR高円寺駅から徒歩6分</p>
+      </div>
+      <a class="station-tel" href="tel:0333160119">03-3316-0119</a>
+    </div>
+    <div class="station-item branch">
+      <div class="station-icon">🚒</div>
+      <div class="station-info">
+        <h4>杉並消防署 阿佐谷出張所</h4>
+        <p>杉並区阿佐谷北4丁目29番10号 ／ JR阿佐ヶ谷駅徒歩12分</p>
+      </div>
+      <a class="station-tel" href="tel:0333370119">03-3337-0119</a>
+    </div>
+    <div class="station-item branch">
+      <div class="station-icon">🚒</div>
+      <div class="station-info">
+        <h4>杉並消防署 馬橋出張所</h4>
+        <p>杉並区高円寺南3丁目8番1号 ／ 丸ノ内線新高円寺駅徒歩5分</p>
+      </div>
+      <a class="station-tel" href="tel:0333140119">03-3314-0119</a>
+    </div>
+    <div class="station-item branch">
+      <div class="station-icon">🚒</div>
+      <div class="station-info">
+        <h4>杉並消防署 堀ノ内出張所</h4>
+        <p>杉並区堀ノ内2丁目12番17号 ／ 丸ノ内線方南町駅徒歩7分</p>
+      </div>
+      <a class="station-tel" href="tel:0333130119">03-3313-0119</a>
+    </div>
+    <div class="station-item branch">
+      <div class="station-icon">🚒</div>
+      <div class="station-info">
+        <h4>杉並消防署 永福出張所</h4>
+        <p>杉並区下高井戸2丁目21番37号 ／ 京王線下高井戸駅徒歩6分</p>
+      </div>
+      <a class="station-tel" href="tel:0333280119">03-3328-0119</a>
+    </div>
+    <div class="station-item branch">
+      <div class="station-icon">🚒</div>
+      <div class="station-info">
+        <h4>杉並消防署 高井戸出張所</h4>
+        <p>杉並区高井戸東3丁目32番2号</p>
+      </div>
+      <a class="station-tel" href="tel:0333350119">03-3335-0119</a>
+    </div>
+  </div>
+
+  <h3 class="sub-title">🔶 荻窪消防署 管内出張所</h3>
+  <div class="station-list">
+    <div class="station-item branch">
+      <div class="station-icon">🚒</div>
+      <div class="station-info">
+        <h4>荻窪消防署 西荻出張所</h4>
+        <p>〒167-0053 杉並区西荻南2丁目2番4号 ／ JR西荻窪駅から南へ徒歩約10分（五日市街道沿い）</p>
+      </div>
+      <a class="station-tel" href="tel:0333310119">03-3331-0119</a>
+    </div>
+    <div class="station-item branch">
+      <div class="station-icon">🚒</div>
+      <div class="station-info">
+        <h4>荻窪消防署 久我山出張所</h4>
+        <p>〒168-0082 杉並区久我山2丁目11番7号 ／ 京王井の頭線久我山駅から徒歩5分</p>
+      </div>
+      <a class="station-tel" href="tel:0333320119">03-3332-0119</a>
+    </div>
+    <div class="station-item branch">
+      <div class="station-icon">🚒</div>
+      <div class="station-info">
+        <h4>荻窪消防署 天沼出張所</h4>
+        <p>〒167-0032 杉並区天沼1丁目46番4号 ／ JR荻窪駅北口バス「日大二高前」下車</p>
+      </div>
+      <a class="station-tel" href="tel:0333910119">03-3391-0119</a>
+    </div>
+    <div class="station-item branch">
+      <div class="station-icon">🚒</div>
+      <div class="station-info">
+        <h4>荻窪消防署 下井草出張所</h4>
+        <p>杉並区下井草3丁目30番10号 ／ 西武新宿線下井草駅から徒歩7分</p>
+      </div>
+      <a class="station-tel" href="tel:0333960119">03-3396-0119</a>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 class="sub-title">🏥 杉並区内 救急医療機関（24時間対応）</h3>
+  <div class="alert warning"><div class="alert-icon">⚠️</div><div>事前に必ずお電話でご確認ください。マイナ保険証などをお持ちください。受入れ状況は日々変動します。</div></div>
+
+  <div class="hospital-item">
+    <div class="hospital-icon">🏥</div>
+    <div class="hospital-info">
+      <h4>河北総合病院</h4>
+      <p>杉並区阿佐谷北1丁目6番1号（阿佐谷北1-7-3） ／ 診療科目：救急科・内科系・外科系など多数 ／ 地域中核急性期病院</p>
+    </div>
+    <a class="hospital-tel" href="tel:0333392121">03-3339-2121</a>
+  </div>
+
+  <div class="hospital-item">
+    <div class="hospital-icon">🏥</div>
+    <div class="hospital-info">
+      <h4>荻窪病院</h4>
+      <p>杉並区天沼3丁目17番3号 ／ 診療科目：内科・外科・整形外科・産婦人科など ／ 救急指定病院（24時間対応）</p>
+    </div>
+    <a class="hospital-tel" href="tel:0333926151">03-3392-6151</a>
+  </div>
+
+  <div class="hospital-item">
+    <div class="hospital-icon">🏥</div>
+    <div class="hospital-info">
+      <h4>東京衛生アドベンチスト病院</h4>
+      <p>杉並区浜田山3丁目19番11号 ／ 診療科目：外科・心臓外科・呼吸器外科・内科・循環器内科・麻酔科・放射線科など</p>
+    </div>
+    <a class="hospital-tel" href="tel:0333111119">03-3311-1119</a>
+  </div>
+
+  <div class="hospital-item">
+    <div class="hospital-icon">🏥</div>
+    <div class="hospital-info">
+      <h4>今川クリニック（救急対応）</h4>
+      <p>杉並区今川3丁目1番24号 ／ 診療科目：内科系・外科系（2科）</p>
+    </div>
+    <a class="hospital-tel" href="tel:0333991101">03-3399-1101</a>
+  </div>
+
+  <div class="hospital-item">
+    <div class="hospital-icon">🏥</div>
+    <div class="hospital-info">
+      <h4>南荻窪（救急対応）</h4>
+      <p>杉並区南荻窪1丁目5番15号 ／ 診療科目：内科系・外科系（2科）／ 救急指定（24時間対応）</p>
+    </div>
+    <a class="hospital-tel" href="tel:0333355611">03-3335-5611</a>
+  </div>
+
+  <div class="hospital-item">
+    <div class="hospital-icon">🏥</div>
+    <div class="hospital-info">
+      <h4>浜田山病院（救急対応）</h4>
+      <p>杉並区浜田山4丁目1番8号 ／ 診療科目：内科系・外科系（2科）</p>
+    </div>
+    <a class="hospital-tel" href="tel:0333111195">03-3311-1195</a>
+  </div>
+
+  <div class="hospital-item">
+    <div class="hospital-icon">🏥</div>
+    <div class="hospital-info">
+      <h4>和田病院（救急対応）</h4>
+      <p>杉並区和田2丁目25番1号 ／ 診療科目：内科系・小児科・外科系（3科）</p>
+    </div>
+    <a class="hospital-tel" href="tel:0333831281">03-3383-1281</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card purple">
+    <div class="card-title" style="color:white"><span class="icon">📞</span>救急・医療相談の連絡先</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>連絡先</th><th>対象</th><th>時間</th></tr>
+        <tr><td><strong>119番</strong></td><td>緊急の救急・火災</td><td>24時間</td></tr>
+        <tr><td><strong>#7119</strong>（東京消防庁 救急相談）</td><td>救急車を呼ぶか迷ったとき</td><td>24時間</td></tr>
+        <tr><td><strong>杉並区医師会</strong> 03-3392-4114</td><td>医療機関案内・休日診療</td><td>要確認</td></tr>
+        <tr><td><strong>東京民間救急コールセンター</strong> 0570-039-099</td><td>車椅子・寝台車両の手配</td><td>要確認</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="guard-point" style="border-radius:12px">
+    <div class="guard-title">🛡️ GUARD POINT — 警備員の事前確認事項</div>
+    ・警備する施設の<strong>管轄消防署・出張所をあらかじめ確認</strong>しておく<br>
+    ・最寄りの<strong>救急指定医療機関の場所と電話番号</strong>を把握する<br>
+    ・施設内のAED設置場所を確認し、使用方法を習得しておく<br>
+    ・<strong>消防車の進入経路</strong>（消防活動困難区域の有無）を事前把握する<br>
+    ・夜間・休日は対応可能な医療機関が変わる場合があるため<strong>#7119へ相談</strong>を案内する
+  </div>
+</section>
+
+<!-- ==================== S9: 救急・AED ==================== -->
+<section id="s9" class="section">
+  <h2 class="sec-title">💊 救急法・AED（一次救命処置）</h2>
+
+  <div class="hero-banner" style="background:linear-gradient(135deg,#1a2942 0%,#27ae60 100%)">
+    <h2>「迷わず・躊躇せず・勇気と自信を持って行動を！」</h2>
+    <p>救えるのは「あなた」です。救急隊員が到着するまでの数分間が生死を分けます。</p>
+  </div>
+
+  <div class="card green">
+    <div class="card-title"><span class="icon">💓</span>心肺蘇生法（CPR）の流れ</div>
+    <div class="steps">
+      <div class="step"><div class="step-num green">1</div><div class="step-content"><h4>安全の確認・反応の確認</h4><p>「もしもし！大丈夫ですか？」と声をかけ、肩を軽くたたく。反応なし → 大声で応援を呼ぶ。</p></div></div>
+      <div class="step"><div class="step-num green">2</div><div class="step-content"><h4>119番通報・AED依頼</h4><p>「あなたは119通報を」「あなたはAEDを持って来て」と名指し・指差しで役割分担。</p></div></div>
+      <div class="step"><div class="step-num green">3</div><div class="step-content"><h4>呼吸確認（10秒以内）</h4><p>胸部や腹部の動きを観察。呼吸なし → 直ちに胸骨圧迫を開始。</p></div></div>
+      <div class="step"><div class="step-num green">4</div><div class="step-content"><h4>胸骨圧迫（心臓マッサージ）</h4><p><strong>強く</strong>：成人は少なくとも5cm。<strong>速く</strong>：少なくとも100回/分。<strong>絶え間なく</strong>：人工呼吸や交代の際の中断は最小に。30：2で人工呼吸を加えられる場合は加える。</p></div></div>
+      <div class="step"><div class="step-num green">5</div><div class="step-content"><h4>AED到着→装着・操作</h4><p>電源を入れ、音声メッセージに従って装着・操作。解析中は患者に触れない。1〜2分を目安に交代しながら救急隊に引き継ぐまで継続。</p></div></div>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title"><span class="icon">⚡</span>AED（自動体外式除細動器）の操作手順</div>
+    <div class="steps">
+      <div class="step"><div class="step-num blue">1</div><div class="step-content"><h4>電源を入れる</h4><p>音声メッセージに従います。まず電源を！収納BOXを開けると警報ブザーが鳴りますが、気にせずAEDを届ける。</p></div></div>
+      <div class="step"><div class="step-num blue">2</div><div class="step-content"><h4>電極パッドを貼る</h4><p>肌にしっかり密着させる。金属類（アクセサリー）を除去。汗・水分は拭き取る。心臓ペースメーカー等がある場合は避けて貼る。</p></div></div>
+      <div class="step"><div class="step-num blue">3</div><div class="step-content"><h4>コネクタを接続し解析開始</h4><p>「離れてください」のメッセージ → 患者に触れない。</p></div></div>
+      <div class="step"><div class="step-num blue">4</div><div class="step-content"><h4>ショックまたはCPR再開</h4><p>「ショックが必要です」→ 充電完了後に電気ショック。「ショックは不要です」→ 直ちにCPR再開。いずれの場合もCPRを再開する。</p></div></div>
+    </div>
+    <div class="alert warning" style="margin-top:14px"><div class="alert-icon">⚠️</div><div>電気ショックの際は患者から<strong>50cm以上離れる</strong>（周囲に指示）。解析中に触れると心電を感知し診断を誤る場合がある。</div></div>
+  </div>
+
+  <div class="card amber">
+    <div class="card-title"><span class="icon">🩹</span>応急手当</div>
+    <div class="grid-2">
+      <div>
+        <h4 style="font-weight:700;margin-bottom:8px">やけどの応急処置</h4>
+        <ul class="check-list">
+          <li>速やかにやけどした箇所とその周辺を<strong>水で冷やす</strong></li>
+          <li>着衣が燃えてやけどした場合は衣服を<strong>無理に脱がさず</strong>、そのまま冷やす</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-weight:700;margin-bottom:8px">その他の応急手当</h4>
+        <ul class="check-list">
+          <li>止血：清潔なタオル等で圧迫止血</li>
+          <li>骨折：副木で固定してから搬送</li>
+          <li>意識不明（呼吸あり）：回復体位にして二次災害防止</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== S10: 確認テスト ==================== -->
+<section id="s10" class="section">
+  <h2 class="sec-title">✅ 確認テスト</h2>
+  <p style="color:#666;margin-bottom:20px;font-size:13px">各問題の選択肢をクリックして答えを確認しましょう。</p>
+
+  <div class="quiz-wrap">
+
+    <div class="quiz-item">
+      <div class="quiz-q">消火活動を行う際、退避経路の確保について正しい記述はどれか。</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,false)">退避経路の確保は消火が終わってから行えばよい</div>
+        <div class="quiz-opt" onclick="answer(this,true)">前方の火点に集中するあまり、背後に煙が回り込んでいることに気づくのが遅れないようにする</div>
+        <div class="quiz-opt" onclick="answer(this,false)">消火中は退避経路よりも消火活動の効率を最優先にする</div>
+        <div class="quiz-opt" onclick="answer(this,false)">退避経路は消防隊員が確保するので警備員は気にしなくてよい</div>
+      </div>
+      <div class="quiz-answer">✅ 消火活動中は<strong>常に退避経路を確保</strong>しておかなければならず、特に煙の動きに注意して背後への煙の回り込みを確認することが重要です。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">炎が天井に達した場合、警備員はどうすべきか。</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,false)">さらに大きな消火器を使って消火を続ける</div>
+        <div class="quiz-opt" onclick="answer(this,false)">消防隊の到着まで消火を続ける</div>
+        <div class="quiz-opt" onclick="answer(this,true)">初期消火を断念し、避難誘導に切り替える</div>
+        <div class="quiz-opt" onclick="answer(this,false)">スプリンクラーが作動するまで待機する</div>
+      </div>
+      <div class="quiz-answer">✅ 炎が天井に達したら初期消火の限界と判断し、<strong>消火を断念して避難誘導</strong>に専念します。燃え始めから3分以内が初期消火の限度とも言われています。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">住宅用火災警報器の本体交換の目安として正しいものはどれか（住宅防火読本より）。</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,false)">設置後5年を目安に交換</div>
+        <div class="quiz-opt" onclick="answer(this,true)">設置後10年を目安に交換（電池+本体の交換を推奨）</div>
+        <div class="quiz-opt" onclick="answer(this,false)">電池が切れたときだけ電池交換すればよい</div>
+        <div class="quiz-opt" onclick="answer(this,false)">消防署が販売した製品は交換不要</div>
+      </div>
+      <div class="quiz-answer">✅ 設置後<strong>10年を目安に本体を交換</strong>することが推奨されています。電池切れ時は電池+本体の両方の交換が勧められます。消防署は住宅用火災警報器を販売しません。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">地震発生時の対応として正しいものはどれか（岡山大学防災マニュアルより）。</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,false)">強い揺れの最中に直ちに出口へ走る</div>
+        <div class="quiz-opt" onclick="answer(this,false)">まず火を消してから頭を守る</div>
+        <div class="quiz-opt" onclick="answer(this,true)">まず頭部を守り自身の安全を確保。揺れが収まってからガスを消し、通路・出口を確保する</div>
+        <div class="quiz-opt" onclick="answer(this,false)">エレベーターで速やかに屋外に出る</div>
+      </div>
+      <div class="quiz-answer">✅ 強い揺れの最中は<strong>無理な行動をしない</strong>。まず頭部を守り自身の安全を確保し、揺れが収まってから火の消化・通路確保・安否確認を行います。エレベーターは地震時使用禁止。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">杉並消防署（本署）の電話番号はどれか。</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,false)">03-3395-0119（荻窪消防署）</div>
+        <div class="quiz-opt" onclick="answer(this,true)">03-3393-0119</div>
+        <div class="quiz-opt" onclick="answer(this,false)">03-3316-0119</div>
+        <div class="quiz-opt" onclick="answer(this,false)">03-3337-0119</div>
+      </div>
+      <div class="quiz-answer">✅ 杉並消防署（本署）の非緊急問い合わせ番号は<strong>03-3393-0119</strong>です。緊急時は必ず<strong>119番</strong>に通報してください。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">施設内で火災が発生した場合、警備員の消防法上の立場として正しいものはどれか。</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,false)">一般市民と同じ立場であり、消火義務はない</div>
+        <div class="quiz-opt" onclick="answer(this,true)">「消防対象物の関係者」として消防隊到着まで消火・人命救助の義務がある</div>
+        <div class="quiz-opt" onclick="answer(this,false)">消防吏員と同じ権限を持つ</div>
+        <div class="quiz-opt" onclick="answer(this,false)">防火管理者と同じ義務を負う</div>
+      </div>
+      <div class="quiz-answer">✅ 消防法第25条により、警備員は施設内では「<strong>消防対象物の関係者</strong>」として消防隊到着まで消火・延焼防止・人命救助を行う義務があります。</div>
+    </div>
+
+    <div class="quiz-item">
+      <div class="quiz-q">消火活動を妨害した場合の罰則として正しいものはどれか（消防法§40）。</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer(this,false)">1年以下の懲役または50万円以下の罰金</div>
+        <div class="quiz-opt" onclick="answer(this,true)">2年以下の懲役または100万円以下の罰金</div>
+        <div class="quiz-opt" onclick="answer(this,false)">3年以下の懲役または200万円以下の罰金</div>
+        <div class="quiz-opt" onclick="answer(this,false)">拘留または科料</div>
+      </div>
+      <div class="quiz-answer">✅ 消防法第40条により、消火活動の妨害は<strong>2年以下の懲役または100万円以下の罰金</strong>が科されます。</div>
+    </div>
+
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<script>
+function showSection(id, tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function answer(el, correct) {
+  const opts = el.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach(o => { o.classList.remove('correct','wrong'); o.onclick = null; });
+  el.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) {
+    opts.forEach(o => { if (o.onclick === null && o !== el) {} });
+  }
+  const ans = el.closest('.quiz-item').querySelector('.quiz-answer');
+  ans.classList.add('show');
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').style.display = window.scrollY > 300 ? 'flex' : 'none';
+});
+document.getElementById('scrollTop').style.alignItems = 'center';
+document.getElementById('scrollTop').style.justifyContent = 'center';
+</script>
+</body>
+</html>
